@@ -35,6 +35,14 @@ line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
 #disc{width:min(82vw,340px);border-radius:50%;filter:drop-shadow(0 0 35px #e9c27a44);animation:sp 14s linear infinite paused}@keyframes sp{to{transform:rotate(360deg)}}
 #bar{direction:ltr;width:100%;max-width:340px;height:3px;background:#ffffff22;margin:12px}#bar i{display:block;height:100%;width:0;background:var(--gold)}
 #play{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#2a0a12;font:28px sans-serif}
+
+#bouquet{gap:12px;text-align:center}
+#bouquet h2{color:var(--gold)}
+#bouquet .note{max-width:390px;line-height:2;font-size:21px}
+#flowerArt{width:min(88vw,390px);filter:drop-shadow(0 12px 24px #0008);animation:bouquetIn 1.2s both}
+@keyframes bouquetIn{from{opacity:0;transform:translateY(25px) scale(.88)}to{opacity:1;transform:none}}
+#changeFlowers{margin-top:8px;padding:10px 24px;border:1px solid #e9c27a88;border-radius:30px;color:var(--gold);background:#e9c27a12}
+#bouquetType{font-size:16px;color:#e9c27a;opacity:.85}
 @media(prefers-reduced-motion:reduce){#env img,#disc{animation:none}}
 </style></head><body><canvas id="fx"></canvas>
 <div class="gate" id="lock"><h1>اكتبي الرمز</h1><small>اليوم اللي تقابلنا فيه</small><div id="dots" aria-live="polite"></div><div id="pad"></div></div>
@@ -52,6 +60,14 @@ line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
 
 أحبك أكثر مما توصفه الحروف، ومهما مرت السنين بتبقين غالية على قلبي. عيد ميلاد سعيد يا أجمل هدية من ربي، وعسى عمرك كله فرح يا عيوني. ❣️🥹</div></section>
 <section><h2>تدرين؟</h2><small id="hint">المسي النجمة اللي تلمع</small><svg id="sky" viewBox="0 0 360 340"></svg><p id="msg" aria-live="polite"></p></section>
+<section id="bouquet" hidden>
+<h2>وفيه شيء ينتظرك…</h2>
+<p class="note">ما قدرت أجيب لك ورد حقيقي لأنك بعيدة عني، فقلت أصنع لك باقة تبقى معك. وما أعرف وش أكثر وردة تحبينها، لذلك خليت لك أكثر من نوع… 🤍</p>
+<svg id="flowerArt" viewBox="0 0 360 330" role="img" aria-label="باقة ورد إلكترونية"></svg>
+<p id="bouquetType">باقة ورد جوري</p>
+<button id="changeFlowers" type="button">غيّري نوع الورد 🌷</button>
+<p class="note">كل وردة فيها أمنية لك، وكل لون يذكّرني إنك تستاهلين الأشياء الحلوة كلها.</p>
+</section>
 
 </main>
 <script>
@@ -91,8 +107,36 @@ const line=(a,b)=>sky.insertBefore(el('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b
 const S=pts.map(([x,y],i)=>{const g=el('g',{class:'st',tabindex:0,role:'button','aria-label':'نجمة '+(i+1)});el('circle',{cx:x,cy:y,r:24,fill:'transparent'},g);
  el('path',{d:`M${x} ${y-15}Q${x+2} ${y-2} ${x+15} ${y}Q${x+2} ${y+2} ${x} ${y+15}Q${x-2} ${y+2} ${x-15} ${y}Q${x-2} ${y-2} ${x} ${y-15}Z`},g);
  const go=()=>{if(i>n)return;const m=$('#msg');m.textContent=M[i];m.classList.remove('in');m.offsetWidth;m.classList.add('in');if(i<n)return;g.classList.add('on');g.classList.remove('next');if(i)line(i-1,i);
-  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#hint').textContent='المسي أي نجمة وترجع لك كلمتها'}};
+  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#hint').textContent='المسي أي نجمة وترجع لك كلمتها';setTimeout(()=>{$('#bouquet').hidden=false;$('#bouquet').scrollIntoView({behavior:'smooth',block:'center'})},1800)}};
  g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'){go()}};return g});S[0].classList.add('next');
+
+const bouquetKinds=[
+ {name:'باقة ورد جوري 🌹',colors:['#b91f4b','#e85d79','#f3a1ad'],kind:'rose'},
+ {name:'باقة توليب 🌷',colors:['#e86b82','#f5a1a8','#f0c56e'],kind:'tulip'},
+ {name:'باقة دوار الشمس 🌻',colors:['#f0b52d','#f6d56c','#d98b25'],kind:'sun'}
+];
+let bouquetIndex=0;
+function drawBouquet(){
+ const v=bouquetKinds[bouquetIndex],svg=$('#flowerArt');
+ const stems=[[125,245,115,100],[180,250,180,78],[235,245,245,105],[150,252,85,145],[210,252,275,145]];
+ let art='<defs><linearGradient id="wrap" x2="1" y2="1"><stop stop-color="#f4d7c0"/><stop offset="1" stop-color="#ad6570"/></linearGradient></defs>';
+ art+='<path d="M75 190 Q180 155 285 190 L235 315 Q180 335 125 315Z" fill="url(#wrap)" stroke="#f4d7c0" stroke-width="2"/><path d="M75 190 Q180 225 285 190" fill="none" stroke="#fff0dc" stroke-width="3"/>';
+ stems.forEach(([x,y,tx,ty],i)=>{art+=`<path d="M${x} ${y} Q${(x+tx)/2+((i%2)?12:-12)} ${(y+ty)/2} ${tx} ${ty}" fill="none" stroke="#527b50" stroke-width="5" stroke-linecap="round"/><path d="M${(x+tx)/2} ${(y+ty)/2} q-28 -20 -31 4 q18 17 31 -4" fill="#6f9a62"/>`});
+ stems.forEach(([x,y,tx,ty],i)=>{
+  const c=v.colors[i%v.colors.length];
+  if(v.kind==='rose'){
+   art+=`<g transform="translate(${tx} ${ty})"><circle r="23" fill="${c}"/><path d="M-17 -4 Q-20 -25 0 -22 Q22 -22 17 0 Q13 20 -5 17 Q-23 14 -17 -4Z" fill="${c}" stroke="#ffd5d8" stroke-width="2"/><path d="M-10 -3 Q-8 -15 4 -13 Q15 -8 8 4 Q1 13 -8 5 Q-14 1 -10 -3Z" fill="#f8b1bd" stroke="#a72b4c" stroke-width="2"/><circle r="5" fill="#a72b4c"/></g>`;
+  }else if(v.kind==='tulip'){
+   art+=`<g transform="translate(${tx} ${ty})"><path d="M-22 10 Q-28 -14 -14 -24 Q-4 -17 0 -27 Q11 -18 15 -24 Q29 -10 21 10 Q0 27 -22 10Z" fill="${c}" stroke="#ffd6d9" stroke-width="2"/><path d="M0 -20 Q-3 2 0 17" stroke="#fff0dc" stroke-width="2" fill="none"/></g>`;
+  }else{
+   art+=`<g transform="translate(${tx} ${ty})">${Array.from({length:12},(_,j)=>`<ellipse cx="0" cy="-21" rx="7" ry="15" fill="${c}" transform="rotate(${j*30})"/>`).join('')}<circle r="14" fill="#70401e"/><circle r="9" fill="#9a5a22"/></g>`;
+  }
+ });
+ art+='<path d="M145 248 Q180 230 215 248 L180 275Z" fill="#b44e62" stroke="#f7d8c4" stroke-width="2"/><path d="M180 275 Q150 290 153 310 M180 275 Q210 290 207 310" fill="none" stroke="#b44e62" stroke-width="5" stroke-linecap="round"/>';
+ svg.innerHTML=art;$('#bouquetType').textContent=v.name;svg.style.animation='none';svg.getBoundingClientRect();svg.style.animation='';
+}
+drawBouquet();
+$('#changeFlowers').onclick=()=>{bouquetIndex=(bouquetIndex+1)%bouquetKinds.length;drawBouquet()};
 const au=new Audio(SONG);let ac,playing=false,T=0,last;
 const N=[392,392,440,392,523,494,392,392,440,392,587,523,392,392,784,659,523,494,440,698,698,659,523,587,523],D=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,2,.75,.25,1,1,1,2];
 function box(){ac=ac||new AudioContext();ac.resume();let t=ac.currentTime+.05;N.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*2;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+D[i]*.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+D[i]);t+=D[i]*.5});T=t-ac.currentTime}
