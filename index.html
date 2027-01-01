@@ -62,11 +62,11 @@ line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
 <section><h2>تدرين؟</h2><small id="hint">المسي النجمة اللي تلمع</small><svg id="sky" viewBox="0 0 360 340"></svg><p id="msg" aria-live="polite"></p></section>
 <section id="bouquet" hidden>
 <h2>وفيه شيء ينتظرك…</h2>
-<p class="note">ما قدرت أجيب لك ورد حقيقي لأنك بعيدة عني، فقلت أصنع لك باقة تبقى معك. وما أعرف وش أكثر وردة تحبينها، لذلك خليت لك أكثر من نوع… 🤍</p>
+<p class="note">ما أعرف وش أكثر وردة تحبينها، لذلك جبت أكثر من نوع… 🤍</p>
 <svg id="flowerArt" viewBox="0 0 360 330" role="img" aria-label="باقة ورد إلكترونية"></svg>
 <p id="bouquetType">باقة ورد جوري</p>
 <button id="changeFlowers" type="button">غيّري نوع الورد 🌷</button>
-<p class="note">كل وردة فيها أمنية لك، وكل لون يذكّرني إنك تستاهلين الأشياء الحلوة كلها.</p>
+
 </section>
 
 </main>
@@ -113,7 +113,8 @@ const S=pts.map(([x,y],i)=>{const g=el('g',{class:'st',tabindex:0,role:'button',
 const bouquetKinds=[
  {name:'باقة ورد جوري 🌹',colors:['#b91f4b','#e85d79','#f3a1ad'],kind:'rose'},
  {name:'باقة توليب 🌷',colors:['#e86b82','#f5a1a8','#f0c56e'],kind:'tulip'},
- {name:'باقة دوار الشمس 🌻',colors:['#f0b52d','#f6d56c','#d98b25'],kind:'sun'}
+ {name:'باقة دوار الشمس 🌻',colors:['#f0b52d','#f6d56c','#d98b25'],kind:'sun'},
+ {name:'باقة لافندر 💜',colors:['#a88bd8','#c7a9ef','#8062b8'],kind:'lavender'}
 ];
 let bouquetIndex=0;
 function drawBouquet(){
@@ -128,6 +129,8 @@ function drawBouquet(){
    art+=`<g transform="translate(${tx} ${ty})"><circle r="23" fill="${c}"/><path d="M-17 -4 Q-20 -25 0 -22 Q22 -22 17 0 Q13 20 -5 17 Q-23 14 -17 -4Z" fill="${c}" stroke="#ffd5d8" stroke-width="2"/><path d="M-10 -3 Q-8 -15 4 -13 Q15 -8 8 4 Q1 13 -8 5 Q-14 1 -10 -3Z" fill="#f8b1bd" stroke="#a72b4c" stroke-width="2"/><circle r="5" fill="#a72b4c"/></g>`;
   }else if(v.kind==='tulip'){
    art+=`<g transform="translate(${tx} ${ty})"><path d="M-22 10 Q-28 -14 -14 -24 Q-4 -17 0 -27 Q11 -18 15 -24 Q29 -10 21 10 Q0 27 -22 10Z" fill="${c}" stroke="#ffd6d9" stroke-width="2"/><path d="M0 -20 Q-3 2 0 17" stroke="#fff0dc" stroke-width="2" fill="none"/></g>`;
+  }else if(v.kind==='lavender'){
+   art+=`<g transform="translate(${tx} ${ty})"><path d="M0 18 Q-12 2 -8 -18 M0 18 Q12 0 8 -20" stroke="#6e8b55" stroke-width="3" fill="none"/><g fill="${c}"><ellipse cx="-9" cy="-15" rx="7" ry="11"/><ellipse cx="7" cy="-24" rx="7" ry="11"/><ellipse cx="-7" cy="-33" rx="7" ry="11"/><ellipse cx="6" cy="-42" rx="6" ry="10"/></g></g>`;
   }else{
    art+=`<g transform="translate(${tx} ${ty})">${Array.from({length:12},(_,j)=>`<ellipse cx="0" cy="-21" rx="7" ry="15" fill="${c}" transform="rotate(${j*30})"/>`).join('')}<circle r="14" fill="#70401e"/><circle r="9" fill="#9a5a22"/></g>`;
   }
@@ -136,6 +139,10 @@ function drawBouquet(){
  svg.innerHTML=art;$('#bouquetType').textContent=v.name;svg.style.animation='none';svg.getBoundingClientRect();svg.style.animation='';
 }
 drawBouquet();
+let bouquetAutoChanged=false;
+const bouquetSection=$('#bouquet');
+const bouquetObserver=new MutationObserver(()=>{if(!bouquetSection.hidden&&!bouquetAutoChanged){bouquetAutoChanged=true;setTimeout(()=>{bouquetIndex=3;drawBouquet()},3200)}});
+bouquetObserver.observe(bouquetSection,{attributes:true,attributeFilter:['hidden']});
 $('#changeFlowers').onclick=()=>{bouquetIndex=(bouquetIndex+1)%bouquetKinds.length;drawBouquet()};
 const au=new Audio(SONG);let ac,playing=false,T=0,last;
 const N=[392,392,440,392,523,494,392,392,440,392,587,523,392,392,784,659,523,494,440,698,698,659,523,587,523],D=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,2,.75,.25,1,1,1,2];
