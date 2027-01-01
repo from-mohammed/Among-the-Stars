@@ -36,6 +36,7 @@ line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
 #bar{direction:ltr;width:100%;max-width:340px;height:3px;background:#ffffff22;margin:12px}#bar i{display:block;height:100%;width:0;background:var(--gold)}
 #play{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#2a0a12;font:28px sans-serif}
 
+#surpriseBtn{margin-top:18px;padding:12px 26px;border:1px solid #e9c27a;border-radius:30px;color:var(--gold);background:#e9c27a18;box-shadow:0 0 22px #e9c27a33;animation:bouquetIn 1s both}
 #bouquet{gap:12px;text-align:center}
 #bouquet h2{color:var(--gold)}
 #bouquet .note{max-width:390px;line-height:2;font-size:21px}
@@ -59,7 +60,7 @@ line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
 يمكن ما أقدر أكون جنبك اليوم وأحتفل معك وأشوف فرحتك بعيني، لكن صدقيني قلبي معك، ودعواتي لك ما تفارقني. أتمنى الأيام تجمعنا على خير، وأجيك في كل عيد ميلاد وأقول لك كل عام وأنتِ معي.
 
 أحبك أكثر مما توصفه الحروف، ومهما مرت السنين بتبقين غالية على قلبي. عيد ميلاد سعيد يا أجمل هدية من ربي، وعسى عمرك كله فرح يا عيوني. ❣️🥹</div></section>
-<section><h2>تدرين؟</h2><small id="hint">المسي النجمة اللي تلمع</small><svg id="sky" viewBox="0 0 360 340"></svg><p id="msg" aria-live="polite"></p></section>
+<section><h2>تدرين؟</h2><small id="hint">المسي النجمة اللي تلمع</small><svg id="sky" viewBox="0 0 360 340"></svg><p id="msg" aria-live="polite"></p><button id="surpriseBtn" type="button" hidden>فيه مفاجأة تنتظرك… ✨</button></section>
 <section id="bouquet" hidden>
 <h2>وفيه شيء ينتظرك…</h2>
 <p class="note">ما أعرف وش أكثر وردة تحبينها، لذلك جبت أكثر من نوع… 🤍</p>
@@ -107,8 +108,10 @@ const line=(a,b)=>sky.insertBefore(el('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b
 const S=pts.map(([x,y],i)=>{const g=el('g',{class:'st',tabindex:0,role:'button','aria-label':'نجمة '+(i+1)});el('circle',{cx:x,cy:y,r:24,fill:'transparent'},g);
  el('path',{d:`M${x} ${y-15}Q${x+2} ${y-2} ${x+15} ${y}Q${x+2} ${y+2} ${x} ${y+15}Q${x-2} ${y+2} ${x-15} ${y}Q${x-2} ${y-2} ${x} ${y-15}Z`},g);
  const go=()=>{if(i>n)return;const m=$('#msg');m.textContent=M[i];m.classList.remove('in');m.offsetWidth;m.classList.add('in');if(i<n)return;g.classList.add('on');g.classList.remove('next');if(i)line(i-1,i);
-  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#hint').textContent='المسي أي نجمة وترجع لك كلمتها';setTimeout(()=>{const b=$('#bouquet');b.hidden=false;bouquetIndex=0;drawBouquet();b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{bouquetIndex=3;drawBouquet()},4200)},1800)}};
+  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#hint').textContent='خلصت كل النجوم…';$('#surpriseBtn').hidden=false;$('#surpriseBtn').scrollIntoView({behavior:'smooth',block:'center'});}};
  g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'){go()}};return g});S[0].classList.add('next');
+
+$('#surpriseBtn').addEventListener('click',()=>{const b=$('#bouquet');b.hidden=false;bouquetIndex=0;drawBouquet();b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{bouquetIndex=3;drawBouquet()},4200)});
 
 const bouquetKinds=[
  {name:'باقة ورد جوري 🌹',colors:['#b91f4b','#e85d79','#f3a1ad'],kind:'rose'},
