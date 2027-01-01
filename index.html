@@ -107,7 +107,7 @@ const line=(a,b)=>sky.insertBefore(el('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b
 const S=pts.map(([x,y],i)=>{const g=el('g',{class:'st',tabindex:0,role:'button','aria-label':'نجمة '+(i+1)});el('circle',{cx:x,cy:y,r:24,fill:'transparent'},g);
  el('path',{d:`M${x} ${y-15}Q${x+2} ${y-2} ${x+15} ${y}Q${x+2} ${y+2} ${x} ${y+15}Q${x-2} ${y+2} ${x-15} ${y}Q${x-2} ${y-2} ${x} ${y-15}Z`},g);
  const go=()=>{if(i>n)return;const m=$('#msg');m.textContent=M[i];m.classList.remove('in');m.offsetWidth;m.classList.add('in');if(i<n)return;g.classList.add('on');g.classList.remove('next');if(i)line(i-1,i);
-  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#hint').textContent='المسي أي نجمة وترجع لك كلمتها';setTimeout(()=>{$('#bouquet').hidden=false;$('#bouquet').scrollIntoView({behavior:'smooth',block:'center'})},1800)}};
+  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#hint').textContent='المسي أي نجمة وترجع لك كلمتها';setTimeout(()=>{const b=$('#bouquet');b.hidden=false;bouquetIndex=0;drawBouquet();b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{bouquetIndex=3;drawBouquet()},4200)},1800)}};
  g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'){go()}};return g});S[0].classList.add('next');
 
 const bouquetKinds=[
@@ -139,10 +139,6 @@ function drawBouquet(){
  svg.innerHTML=art;$('#bouquetType').textContent=v.name;svg.style.animation='none';svg.getBoundingClientRect();svg.style.animation='';
 }
 drawBouquet();
-let bouquetAutoChanged=false;
-const bouquetSection=$('#bouquet');
-const bouquetObserver=new MutationObserver(()=>{if(!bouquetSection.hidden&&!bouquetAutoChanged){bouquetAutoChanged=true;setTimeout(()=>{bouquetIndex=3;drawBouquet()},3200)}});
-bouquetObserver.observe(bouquetSection,{attributes:true,attributeFilter:['hidden']});
 $('#changeFlowers').onclick=()=>{bouquetIndex=(bouquetIndex+1)%bouquetKinds.length;drawBouquet()};
 const au=new Audio(SONG);let ac,playing=false,T=0,last;
 const N=[392,392,440,392,523,494,392,392,440,392,587,523,392,392,784,659,523,494,440,698,698,659,523,587,523],D=[.75,.25,1,1,1,2,.75,.25,1,1,1,2,.75,.25,1,1,1,1,2,.75,.25,1,1,1,2];
