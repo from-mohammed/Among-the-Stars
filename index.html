@@ -31,7 +31,7 @@ img{max-width:100%}small{opacity:.65;font-size:17px}
 #sky{width:100%;max-width:400px}
 .st{cursor:pointer;outline:none}.st path{fill:#b99f8c}.st.on path{fill:#ffdc93;filter:drop-shadow(0 0 6px #ffdc93)}.st.next path{fill:#fff;animation:tw .9s infinite alternate}@keyframes tw{to{opacity:.3}}.st:focus-visible circle{stroke:#fff}
 line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:dr .9s forwards}@keyframes dr{to{stroke-dashoffset:0}}
-#msg{min-height:90px;font-size:24px}.in{animation:in .9s}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#msg{min-height:90px;font-size:24px}.in{animation:in .9s}#surprise{margin-top:12px;padding:5px 16px;border:1px solid #e9c27a66;border-radius:30px;background:linear-gradient(135deg,#3a0c19aa,#1d070ecc);color:var(--gold);font-size:16px;line-height:1.7;box-shadow:0 0 18px #e9c27a18;animation:in .9s}#surprise:active{background:#e9c27a22}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 #disc{width:min(82vw,340px);border-radius:50%;filter:drop-shadow(0 0 35px #e9c27a44);animation:sp 14s linear infinite paused}@keyframes sp{to{transform:rotate(360deg)}}
 #bar{direction:ltr;width:100%;max-width:340px;height:3px;background:#ffffff22;margin:12px}#bar i{display:block;height:100%;width:0;background:var(--gold)}
 #play{width:74px;height:74px;border-radius:50%;background:var(--gold);color:#2a0a12;font:28px sans-serif}
@@ -52,7 +52,7 @@ line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;
 يمكن ما أقدر أكون جنبك اليوم وأحتفل معك وأشوف فرحتك بعيني، لكن صدقيني قلبي معك، ودعواتي لك ما تفارقني. أتمنى الأيام تجمعنا على خير، وأجيك في كل عيد ميلاد وأقول لك كل عام وأنتِ معي.
 
 أحبك أكثر مما توصفه الحروف، ومهما مرت السنين بتبقين غالية على قلبي. عيد ميلاد سعيد يا أجمل هدية من ربي، وعسى عمرك كله فرح يا عيوني. ❣️🥹</div></section>
-<section id="starsSection"><h2>تدرين؟</h2><small id="hint">المسي النجمة اللي تلمع</small><svg id="sky" viewBox="0 0 360 340"></svg><p id="msg" aria-live="polite"></p></section>
+<section id="starsSection"><h2>تدرين؟</h2><small id="hint">المسي النجمة اللي تلمع</small><svg id="sky" viewBox="0 0 360 340"></svg><p id="msg" aria-live="polite"></p><button id="surprise" hidden type="button">فيه مفاجأة تنتظرك... ✨</button></section>
 
 
 </main>
@@ -93,7 +93,7 @@ const line=(a,b)=>sky.insertBefore(el('line',{x1:pts[a][0],y1:pts[a][1],x2:pts[b
 const S=pts.map(([x,y],i)=>{const g=el('g',{class:'st',tabindex:0,role:'button','aria-label':'نجمة '+(i+1)});el('circle',{cx:x,cy:y,r:24,fill:'transparent'},g);
  el('path',{d:`M${x} ${y-15}Q${x+2} ${y-2} ${x+15} ${y}Q${x+2} ${y+2} ${x} ${y+15}Q${x-2} ${y+2} ${x-15} ${y}Q${x-2} ${y-2} ${x} ${y-15}Z`},g);
  const go=()=>{if(i>n)return;const m=$('#msg');m.textContent=M[i];m.classList.remove('in');m.offsetWidth;m.classList.add('in');if(i<n)return;g.classList.add('on');g.classList.remove('next');if(i)line(i-1,i);
-  if(++n<8)S[n].classList.add('next');else{line(7,0);show();}};
+  if(++n<8)S[n].classList.add('next');else{line(7,0);show();$('#surprise').hidden=false;}};
  g.onclick=go;g.onkeydown=e=>{if(e.key=='Enter'){go()}};return g});S[0].classList.add('next');
 
 
