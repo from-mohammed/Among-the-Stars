@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Mimi ✦ Happy Birthday</title>
+<style>
+:root{--wine:#4b102d;--pink:#a91f59;--cream:#fff4dc;--gold:#e8c88c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff7f7;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0,#d84c87 0,#8f174d 48%,#310d2a 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#ffd5e4 1px,transparent 1.8px);background-size:73px 81px,113px 127px;background-position:8px 11px,45px 61px}
+main{min-height:100vh;display:grid;place-items:center;padding:34px 18px}.wrap{width:min(680px,100%);text-align:center;position:relative}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font:12px Arial,sans-serif;color:#ffe0ec;margin-bottom:16px}
+h1{font-size:clamp(27px,6vw,43px);font-weight:400;letter-spacing:.02em;margin:0 0 28px;text-shadow:0 3px 20px #4a092c}
+.stage{padding:26px 14px 30px;background:linear-gradient(145deg,rgba(49,8,31,.92),rgba(87,13,48,.88));border:1px solid rgba(255,226,236,.18);border-radius:30px;box-shadow:0 22px 70px #24051e88}
+.envelope-button{border:0;background:none;padding:0;width:min(440px,100%);cursor:pointer;perspective:1000px;filter:drop-shadow(0 18px 18px #19041477)}
+.envelope{height:270px;position:relative;background:linear-gradient(145deg,#fff8e9,#ead9b9);border:2px solid #d8c7a7;border-radius:5px 5px 13px 13px;overflow:hidden;color:#6b3042}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#d8c7a7 50%,transparent 50.6%),linear-gradient(-32deg,transparent 49.5%,#d8c7a7 50%,transparent 50.6%);opacity:.8}
+.flap{position:absolute;z-index:2;left:0;right:0;top:0;height:58%;background:linear-gradient(145deg,#fff9e9,#f2e5cc);clip-path:polygon(0 0,100% 0,50% 100%);border-top:7px solid #fffdf5;filter:drop-shadow(0 4px 3px #9b826b66);transform-origin:top;transition:transform .8s ease}
+.stamp{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;color:#f6d9d7;background:radial-gradient(circle at 35% 30%,#a74459,#64152f 68%,#3e0b20);border:4px ridge #b96775;box-shadow:0 4px 8px #4c1b2c66;font-size:25px}
+.envelope-word{position:absolute;z-index:4;top:19%;left:0;right:0;font-style:italic;font-size:clamp(23px,5vw,34px);color:#74364b;text-shadow:0 1px #fff}
+.opened .flap{transform:rotateX(180deg)}.opened .stamp{opacity:0;transition:opacity .2s}
+.hint{font:13px Arial,sans-serif;color:#f8c8d9;margin:17px 0 0;letter-spacing:.08em}
+.message{display:none;margin:26px auto 0;max-width:480px;padding:25px 22px;border-radius:18px;background:#fff4df;color:#673149;box-shadow:inset 0 0 0 1px #e1cba9}
+.message.show{display:block;animation:rise .7s ease both}.message h2{font-size:32px;font-weight:400;margin:0 0 12px}.message p{font:15px/1.8 Arial,sans-serif;margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.foot{font:12px Arial,sans-serif;color:#f4c4d6;margin-top:22px;letter-spacing:.1em}
+@media(max-width:430px){.envelope{height:225px}.stage{padding:20px 10px 24px}}
+</style>
+</head>
+<body><main><div class="wrap">
+<div class="kicker">A little surprise for you</div>
+<h1>في شي ينتظرك بين النجوم ✦</h1>
+<section class="stage">
+<button class="envelope-button" id="open" aria-label="Open the birthday envelope">
+<div class="envelope" id="envelope"><div class="flap"></div><div class="envelope-word">Happy Birthday</div><div class="stamp">✦</div></div>
+</button>
+<div class="hint" id="hint">TAP THE ENVELOPE TO OPEN</div>
+<div class="message" id="message"><h2>Happy Birthday, Mimi! ♡</h2><p>Wishing you a day filled with love, laughter, sweet surprises, and beautiful memories. You deserve all the happiness in the world. ✨</p></div>
+</section>
+<div class="foot">MADE WITH LOVE · JUST FOR YOU</div>
+</div></main>
+<script>
+const button=document.getElementById('open'),envelope=document.getElementById('envelope'),message=document.getElementById('message'),hint=document.getElementById('hint');
+button.addEventListener('click',()=>{envelope.classList.add('opened');message.classList.add('show');hint.textContent='A LITTLE WISH JUST FOR YOU ✨';button.disabled=true;});
+</script></body></html>
