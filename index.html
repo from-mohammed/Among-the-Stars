@@ -17,8 +17,8 @@ img{max-width:100%}small{opacity:.65;font-size:17px}
 #pad{direction:ltr;display:grid;grid-template-columns:repeat(3,68px);gap:13px}#pad button{height:68px;border-radius:50%;background:#ffffff0d;border:1px solid #e9c27a33;font:600 23px sans-serif}#pad button:active{background:#e9c27a44}
 .shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(12px)}75%{transform:translateX(-12px)}}
 #env img{width:min(88vw,430px);filter:drop-shadow(0 0 40px #e9c27a55);animation:fl 3s infinite alternate ease-in-out}@keyframes fl{to{transform:translateY(-12px) rotate(1deg)}}
-.rose{position:fixed;z-index:6;pointer-events:none;filter:drop-shadow(0 8px 10px #000a);animation:bl 1.8s cubic-bezier(.2,.8,.3,1) both;transition:transform 1.8s ease-in,opacity 1.8s}
-@keyframes bl{from{transform:scale(0) rotate(-70deg);opacity:0}}
+/* Bouquet and butterfly decorations removed from the star reveal. */
+#starsSection img,.rose,.bouquet,.flower-bouquet,.flowers,.flower,.butterfly,#bouquet,#flowers,#butterfly{display:none!important}
 #cake{position:relative;width:min(100%,430px)}#cake>img{display:block;width:100%}
 .fl{position:absolute;width:8%;height:9%;transform:translate(-50%,-92%);padding:0}
 .fl i{position:absolute;bottom:4%;left:28%;width:44%;height:66%;border-radius:50% 50% 48% 48%/72% 72% 30% 30%;background:radial-gradient(ellipse at 50% 78%,#fff 0 18%,#ffe66b 38%,#ff9d1c 68%,#ff4d0000);box-shadow:0 0 22px 9px #ffb33877;transform-origin:50% 100%;animation:fk .5s infinite alternate}
